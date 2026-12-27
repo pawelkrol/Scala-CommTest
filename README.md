@@ -6,14 +6,16 @@ Scala-CommTest
 VERSION
 -------
 
-Version 1.0.0 (2026-12-27)
+Version 1.0.1-SNAPSHOT (2026-12-27)
 
 INSTALLATION
 ------------
 
 You can automatically download and install this library by adding the following dependency information to your `build.sbt` configuration file:
 
-    libraryDependencies += "com.github.pawelkrol" % "commtest" % "1.0.0" % "test"
+    resolvers += Resolver.sonatypeCentralSnapshots
+
+    libraryDependencies += "com.github.pawelkrol" % "commtest" % "1.0.1-SNAPSHOT" % "test"
 
 PREREQUISITES
 -------------
