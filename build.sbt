@@ -12,7 +12,7 @@ lazy val root = (project in file(".")).
       "-Werror",
     ),
     scalaVersion := "3.10.1",
-    version := "1.0.0-SNAPSHOT",
+    version := "1.0.0",
   )
 
 resolvers += "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots/"

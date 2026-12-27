@@ -1,8 +1,8 @@
 CHANGES
 =======
 
-1.0.0-SNAPSHOT (2026-12-27)
----------------------------
+1.0.0 (2026-12-27)
+------------------
 
 * New feature: Add `toEqual` keyword enabling expectation syntax with any expressions
 * Bug fixed: `call`ing a subroutine by label inside of a `before` block resulted in `NullPointerException` caused by uninitialised subroutine mocks (fixed by mocking subroutine calls instantly instead of collecting them and deferring their initialisation until all `before` blocks have been successfully evaluated)
