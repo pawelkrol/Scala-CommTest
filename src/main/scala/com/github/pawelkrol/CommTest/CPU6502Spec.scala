@@ -8,12 +8,55 @@ import java.io.FileNotFoundException
 import java.lang.Character.{ isLetterOrDigit, isWhitespace }
 import java.util.NoSuchElementException
 
+import org.scalatest.{ Args, Status, Suite, Tag }
 import org.scalatest.funspec.AnyFunSpec
+
+import scala.util.control.NonFatal
 
 import Memory.{ Commodore64C, OnlyRAM, Type => MemoryType }
 import MiscUtils._
 
-trait CPU6502Spec extends AnyFunSpec {
+trait CPU6502Spec extends Suite {
+
+  private class UnderlyingFunSpec extends AnyFunSpec {
+    override def suiteName: String = CPU6502Spec.this.suiteName
+    override def suiteId: String = CPU6502Spec.this.suiteId
+
+    def registerDescribe(description: String)(fun: => Unit): Unit =
+      super.describe(description)(fun)
+
+    def registerIt(specText: String, testTags: Tag*)(testFun: => Any): Unit =
+      it(specText, testTags*)(testFun)
+
+    def registerIgnore(specText: String, testTags: Tag*)(testFun: => Any): Unit =
+      super.ignore(specText, testTags*)(testFun)
+  }
+
+  private val underlyingSpec = new UnderlyingFunSpec
+
+  override def nestedSuites: IndexedSeq[Suite] = underlyingSpec.nestedSuites
+
+  override def run(testName: Option[String], args: Args): Status =
+    underlyingSpec.run(testName, args)
+
+  override def testNames: Set[String] = underlyingSpec.testNames
+
+  override def tags: Map[String, Set[String]] = underlyingSpec.tags
+
+  override def expectedTestCount(filter: org.scalatest.Filter): Int =
+    underlyingSpec.expectedTestCount(filter)
+
+  override def testDataFor(testName: String, theConfigMap: org.scalatest.ConfigMap): org.scalatest.TestData =
+    underlyingSpec.testDataFor(testName, theConfigMap)
+
+  protected def underlyingDescribe(description: String)(fun: => Unit): Unit =
+    underlyingSpec.registerDescribe(description)(fun)
+
+  protected def underlyingIt(specText: String, testTags: Tag*)(testFun: => Any): Unit =
+    underlyingSpec.registerIt(specText, testTags*)(testFun)
+
+  protected def ignore(specText: String, testTags: Tag*)(testFun: => Any): Unit =
+    underlyingSpec.registerIgnore(specText, testTags*)(testFun)
 
   private var _labelLog: LabelLog = LabelLog()
 
@@ -140,7 +183,7 @@ trait CPU6502Spec extends AnyFunSpec {
           _labelLog = LabelLog(fileName.toCharArray.toList)
         }
         catch {
-          case _ : Throwable =>
+          case NonFatal(_) =>
             throw e
         }
     }

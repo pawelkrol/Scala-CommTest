@@ -6,7 +6,7 @@ import java.io.File
 import java.nio.file.Files.delete
 import java.nio.file.Paths.{ get => getPath }
 
-import org.c64.attitude.Afterimage.Colour.Palette
+import com.github.pawelkrol.Afterimage.Colour.Palette
 
 import scala.util.Random
 

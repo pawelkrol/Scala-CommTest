@@ -3,10 +3,10 @@ package com.github.pawelkrol.CommTest
 import com.github.pawelkrol.CPU6502.{ ByteVal, Core, OpCode }
 
 import java.io.File
+
 import org.apache.commons.lang3.StringUtils.right
 
-import scala.io.Codec.ISO8859
-import scala.io.Source.fromFile
+import MiscUtils.readFile
 
 object TestUtils {
 
@@ -57,7 +57,7 @@ object TestUtils {
   def printMemory(core: Core, from: Short, to: Short): Unit = {
     val groupSize = 8
 
-    val memory = (from to to).grouped(size = groupSize).toList.map(group => {
+    val memory = (from.toInt to to.toInt).grouped(size = groupSize).toList.map(group => {
       val (values, strings) = group.map(offset => {
         (
           "%02x".format(core.memory.read(offset)()),
@@ -80,7 +80,7 @@ object TestUtils {
 
   def testResourceFile(name: String) = new File(testResourcePath(name))
 
-  def testResourceData(file: File) = fromFile(file)(ISO8859).toList
+  def testResourceData(file: File) = readFile(file)
 
-  def testResourceData(name: String) = fromFile(testResourceFile(name))(ISO8859).toList
+  def testResourceData(name: String) = readFile(testResourceFile(name))
 }

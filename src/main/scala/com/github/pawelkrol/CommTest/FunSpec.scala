@@ -4,15 +4,16 @@ import com.github.pawelkrol.CPU6502.{ OpCode, OpCode_JMP_ABS, OpCode_JSR_ABS, Op
 
 import java.util.NoSuchElementException
 
-import org.scalactic.source.Position
 import org.scalatest.Tag
+import org.scalatest.verbs.BehaveWord
 
 import scala.collection.mutable.HashMap
+import scala.compiletime.uninitialized
 import scala.language.existentials
 
 trait FunSpec extends ExtendedCPU6502Spec {
 
-  private var _outputPrg: String = _
+  private var _outputPrg: String = uninitialized
 
   protected def outputPrg: String = _outputPrg
 
@@ -21,7 +22,7 @@ trait FunSpec extends ExtendedCPU6502Spec {
     _programData = ProgramData(fileName)
   }
 
-  private var _programData: ProgramData = _
+  private var _programData: ProgramData = uninitialized
 
   private val beforeFilter = NestedStack[NestedStack[() => Unit]](NestedStack[() => Unit]())
 
@@ -31,36 +32,36 @@ trait FunSpec extends ExtendedCPU6502Spec {
 
   private val descriptionBuffer = NestedStack[String]()
 
-  private var describedSubroutine: Option[String] = _
+  private var describedSubroutine: Option[String] = uninitialized
 
-  override protected def describe(description: String)(fun: => Unit)(implicit pos: Position): Unit = {
+  protected def describe(description: String)(fun: => Unit): Unit = {
     beforeFilter.push(NestedStack())
     descriptionBuffer.push(description)
     examples.push(HashMap())
     lets.push(HashMap())
-    super.describe(description)(fun)(pos)
+    underlyingDescribe(description)(fun)
     beforeFilter.pop
     descriptionBuffer.pop
     examples.pop
     lets.pop
   }
 
-  protected def context(description: String)(fun: => Unit)(implicit pos: Position): Unit = {
-    describe(description)(fun)(pos)
+  protected def context(description: String)(fun: => Unit): Unit = {
+    describe(description)(fun)
   }
 
   private val ignoreTests = NestedStack[Boolean]()
 
-  protected def xdescribe(description: String)(fun: => Unit)(implicit pos: Position): Unit = {
+  protected def xdescribe(description: String)(fun: => Unit): Unit = {
     ignoreTests.push(true)
-    describe(description)(fun)(pos)
+    describe(description)(fun)
     ignoreTests.pop
   }
 
   private def test(
     before: List[() => Unit],
     description: Option[String],
-    letValues: List[HashMap[String, Tuple2[Class[_], Any]]],
+    letValues: List[HashMap[String, Tuple2[Class[?], Any]]],
     testFun: => Any /* Assertion */
   ): () => Any = () => {
     describedSubroutine = description
@@ -76,23 +77,20 @@ trait FunSpec extends ExtendedCPU6502Spec {
     testFun
   }
 
-  protected class NestedItWord extends ItWord {
-    override def apply(specText: String, testTags: Tag*)(testFun: => Any /* Assertion */)(implicit pos: Position): Unit = {
-      if (ignoreTests.any)
-        xit(specText, testTags: _*)(testFun)(pos)
-      else {
-        val before = beforeFilter.all.reverse.map(_.all.reverse).flatten
-        val description = descriptionBuffer.closestMatch((item) => labelLog.contains(item))
-        val letValues = lets.all
-        super.apply(specText, testTags: _*)(test(before, description, letValues, testFun)())(pos)
-      }
+  protected def it(specText: String, testTags: Tag*)(testFun: => Any /* Assertion */): Unit = {
+    if (ignoreTests.any)
+      xit(specText, testTags*)(testFun)
+    else {
+      val before = beforeFilter.all.reverse.map(_.all.reverse).flatten
+      val description = descriptionBuffer.closestMatch((item) => labelLog.contains(item))
+      val letValues = lets.all
+      underlyingIt(specText, testTags*)(test(before, description, letValues, testFun)())
     }
   }
 
-  override protected val it = new NestedItWord
 
-  protected def xit(specText: String, testTags: Tag*)(testFun: => Any /* Assertion */)(implicit pos: Position): Unit = {
-    ignore(specText, testTags: _*)(testFun)(pos)
+  protected def xit(specText: String, testTags: Tag*)(testFun: => Any /* Assertion */): Unit = {
+    ignore(specText, testTags*)(testFun)
   }
 
   private def emulateOpJSR(address: Short): Unit = {
@@ -217,9 +215,9 @@ trait FunSpec extends ExtendedCPU6502Spec {
     examples.peek.put(name, () => procedure)
   }
 
-  private val lets: NestedStack[HashMap[String, Tuple2[Class[_], Any]]] = NestedStack(HashMap())
+  private val lets: NestedStack[HashMap[String, Tuple2[Class[?], Any]]] = NestedStack(HashMap())
 
-  private var memoisedLets: List[HashMap[String, Tuple2[Class[_], Any]]] = _
+  private var memoisedLets: List[HashMap[String, Tuple2[Class[?], Any]]] = uninitialized
 
   protected def let(name: String)(value: => Any): Unit = {
     lets.peek.put(name, (value.getClass, value))
@@ -238,7 +236,7 @@ trait FunSpec extends ExtendedCPU6502Spec {
 
   def expect[T](code: => T) = Expectation(() => code)
 
-  private var memoisedMocks: Map[String, MemoisedMock] = _
+  private var memoisedMocks: Map[String, MemoisedMock] = uninitialized
 
   private var nestedLevel: Option[Int] = None
 

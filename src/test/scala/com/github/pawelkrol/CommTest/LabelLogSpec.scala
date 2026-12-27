@@ -1,10 +1,10 @@
 package com.github.pawelkrol.CommTest
 
-import org.scalatest.funspec.AnyFunSpec
+import org.scalatest.funspec.AnyFunSpecLike
 
 import TestUtils._
 
-class LabelLogSpec extends AnyFunSpec {
+class LabelLogSpec extends AnyFunSpecLike {
 
   describe("label log") {
     it("reads label log from file") {

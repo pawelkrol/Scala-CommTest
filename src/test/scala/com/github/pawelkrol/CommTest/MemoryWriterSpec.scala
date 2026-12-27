@@ -41,7 +41,7 @@ class MemoryWriterSpec extends FunSpec {
   describe("writeBytesAt") {
     describe("by address") {
       before {
-        writeBytesAt(0xc000, bytes: _*)
+        writeBytesAt(0xc000, bytes*)
       }
 
       includeExamples("verify data")
@@ -49,7 +49,7 @@ class MemoryWriterSpec extends FunSpec {
 
     describe("by name") {
       before {
-        writeBytesAt("init", bytes: _*)
+        writeBytesAt("init", bytes*)
       }
 
       includeExamples("verify data")

@@ -19,7 +19,7 @@ trait MemoryWriter extends CPU6502Spec {
   }
 
   protected def writeBytesAt(address: Int, values: ByteVal*): Unit = {
-    writeBytesAt(address.toShort, values: _*)
+    writeBytesAt(address.toShort, values*)
   }
 
   protected def writeBytesAt(address: Short, values: ByteVal*): Unit = {
@@ -27,7 +27,7 @@ trait MemoryWriter extends CPU6502Spec {
   }
 
   protected def writeBytesAt(name: String, values: ByteVal*): Unit = {
-    writeBytesAt(label2address(name), values: _*)
+    writeBytesAt(label2address(name), values*)
   }
 
   protected def writeWordAt(address: Int, value: Int): Unit = {

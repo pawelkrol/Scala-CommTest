@@ -20,7 +20,7 @@ class SetCustomHandlerSpec extends FunSpec {
 
       sharedExamples("setCustomHandler") {
         it("mocks selected subroutine call") {
-          expect(call).toChange(readByteAt("data")).to((get("data").asInstanceOf[Int] + 1).toShort)
+          expect(call).toChange(readByteAt("data")).to((get("data").asInstanceOf[Int] + 1))
         }
       }
 

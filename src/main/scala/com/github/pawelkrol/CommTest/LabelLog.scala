@@ -2,9 +2,6 @@ package com.github.pawelkrol.CommTest
 
 import java.io.File
 
-import scala.io.Codec.ISO8859
-import scala.io.Source.fromFile
-
 import MiscUtils._
 
 class LabelLog(_labels: Map[String, Short] = Map()) {
@@ -78,7 +75,7 @@ object LabelLog {
 
   def apply(log: List[Char]) = new LabelLog(parse(log))
 
-  def apply(file: File): LabelLog = LabelLog(fromFile(file)(ISO8859).toList)
+  def apply(file: File): LabelLog = LabelLog(readFile(file))
 
   def apply(fileName: String): LabelLog = LabelLog(new File(fileName))
 }

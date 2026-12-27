@@ -4,11 +4,11 @@ import com.github.pawelkrol.CPU6502.{ ByteVal, CommodoreMemory, SimpleMemory }
 
 import java.io.File
 
-import org.c64.attitude.Afterimage.Colour.Palette
-import org.c64.attitude.Afterimage.File.Type.PNG
-import org.c64.attitude.Afterimage.Sprite.{ Data, HiResProps, MultiProps }
-import org.c64.attitude.Afterimage.View.Image
-import org.c64.attitude.Afterimage.Mode.{ CBM, HiRes, MultiColour }
+import com.github.pawelkrol.Afterimage.Colour.Palette
+import com.github.pawelkrol.Afterimage.File.Type.PNG
+import com.github.pawelkrol.Afterimage.Sprite.{ Data, HiResProps, MultiProps }
+import com.github.pawelkrol.Afterimage.View.Image
+import com.github.pawelkrol.Afterimage.Mode.{ CBM, HiRes, MultiColour }
 
 trait Screenshots extends MemoryReader {
 

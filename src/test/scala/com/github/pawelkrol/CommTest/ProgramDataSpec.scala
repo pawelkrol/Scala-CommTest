@@ -2,11 +2,11 @@ package com.github.pawelkrol.CommTest
 
 import com.github.pawelkrol.CPU6502.ByteVal
 
-import org.scalatest.funspec.AnyFunSpec
+import org.scalatest.funspec.AnyFunSpecLike
 
 import TestUtils._
 
-class ProgramDataSpec extends AnyFunSpec {
+class ProgramDataSpec extends AnyFunSpecLike {
 
   describe("program data") {
     it("reads program data from file") {

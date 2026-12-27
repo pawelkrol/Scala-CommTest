@@ -2,19 +2,27 @@ lazy val root = (project in file(".")).
   settings(
     name := "commtest",
     organization := "com.github.pawelkrol",
-    scalacOptions ++= Seq("-deprecation", "-feature"),
-    scalaVersion := "2.13.4",
-    version := "0.06-SNAPSHOT"
+    scalacOptions ++= Seq(
+      "-deprecation",
+      "-encoding", "UTF-8",
+      "-explain",
+      "-feature",
+      "-language:implicitConversions",
+      "-unchecked",
+      "-Werror",
+    ),
+    scalaVersion := "3.10.1",
+    version := "1.0.0-SNAPSHOT",
   )
 
 resolvers += "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots/"
 
 libraryDependencies ++= Seq(
-  "com.github.pawelkrol" % "cpu-6502-simulator" % "0.06-SNAPSHOT",
-  "gov.nih.imagej" % "imagej" % "1.47" % "test",
-  "org.apache.commons" % "commons-lang3" % "3.11",
-  "org.c64.attitude" % "afterimage" % "0.08-SNAPSHOT",
-  "org.scalatest" %% "scalatest" % "3.2.3"
+  "com.github.pawelkrol" % "cpu-6502-simulator" % "1.0.0",
+  "net.imagej" % "ij" % "1.54p",
+  "org.apache.commons" % "commons-lang3" % "3.22.0",
+  "com.github.pawelkrol" % "afterimage" % "1.0.2",
+  "org.scalatest" %% "scalatest" % "3.2.20",
 )
 
 // Disable using the Scala version in output paths and artifacts:
@@ -30,7 +38,7 @@ publishTo := {
 
 publishMavenStyle := true
 
-publishArtifact in Test := false
+Test / publishArtifact := false
 
 pomIncludeRepository := { _ => false }
 

@@ -1,12 +1,12 @@
 Scala-CommTest
 ==============
 
-`CommTest` is the first project of its kind, a complete unit-testing framework designed to verify correctness of compiled assembly programs targetting MOS 6502 CPU, entirely written in [Scala 2.13](http://www.scala-lang.org/), and built on top of a very popular unit-testing framework [ScalaTest 3.2.3](http://www.scalatest.org/).
+`CommTest` is the first project of its kind, a complete unit-testing framework designed to verify correctness of compiled assembly programs targetting MOS 6502 CPU, entirely written in [Scala 3], and built on top of a very popular unit-testing framework [ScalaTest 3.2.20].
 
 VERSION
 -------
 
-Version 0.06-SNAPSHOT (2021-01-02)
+Version 1.0.0-SNAPSHOT (2026-12-27)
 
 INSTALLATION
 ------------
@@ -15,12 +15,12 @@ You can automatically download and install this library by adding the following 
 
     resolvers += "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots/"
 
-    libraryDependencies += "com.github.pawelkrol" % "commtest" % "0.06-SNAPSHOT" % "test"
+    libraryDependencies += "com.github.pawelkrol" % "commtest" % "1.0.0-SNAPSHOT" % "test"
 
 PREREQUISITES
 -------------
 
-In order to execute your test suite, you must first provide a compiled program file with a corresponding label log. A reasoning behind this decision (requiring users to compile their source code themselves rather than letting test framework execute it automatically) is to enable anyone to use an arbitrary assembler, so that anyone can stick to whatever their preferences are. For instance, in order to generate an output program with a complementary label log using [dreamass](https://github.com/docbacardi/dreamass) from an example source code file named `math.src`, you would type:
+In order to execute your test suite, you must first provide a compiled program file with a corresponding label log. A reasoning behind this decision (requiring users to compile their source code themselves rather than letting test framework execute it automatically) is to enable anyone to use an arbitrary assembler, so that anyone can stick to whatever their preferences are. For instance, in order to generate an output program with a complementary label log using [dreamass] from an example source code file named `math.src`, you would type:
 
     $ dreamass --max-errors 10 --max-warnings 10 --verbose -Wall --label-log math.log --output math.prg math.src
 
@@ -190,7 +190,7 @@ Imagine having a subroutine named `show_image` that is a subject to your tests w
       }
     }
 
-They will always be executed in place of each mocked subroutine. Note that invoking `setCustomHandler` is only allowed within a scope of a `before` block (calling it anywhere else will have no effect at all on a test execution!). See an example spec file [SetCustomHandlerSpec.scala](src/test/scala/com/github/pawelkrol/CommTest/SetCustomHandlerSpec.scala) illustrating a simple usage pattern.
+They will always be executed in place of each mocked subroutine. Note that invoking `setCustomHandler` is only allowed within a scope of a `before` block (calling it anywhere else will have no effect at all on a test execution!). See an example spec file [SetCustomHandlerSpec.scala] illustrating a simple usage pattern.
 
 Sometimes you may want to just run a piece of an additional code on top of an original implementation. This is possible within the frames of custom handler setup using `callOriginal` keyword. `callOriginal` will call an original subroutine as if `jsr` menomonic occurred in a compiled program at a point of execution of your customised callback code:
 
@@ -223,7 +223,7 @@ Please note that an implicit `call` of a described subroutine is forbidden withi
 ASSERTIONS AND EXPECTATIONS
 ---------------------------
 
-This is pure [Scala](http://www.scala-lang.org/), so you can write any [Scala](http://www.scala-lang.org/) code you want to edit your tests. That means anything available in a [Predef](http://www.scala-lang.org/api/current/scala/Predef$.html) package, including (but not limited to) `assert` function, will work. You may bring them into play when writing your test examples:
+This is pure [Scala], so you can write any [Scala] code you want to edit your tests. That means anything available in a [Predef] package, including (but not limited to) `assert` function, will work. You may bring them into play when writing your test examples:
 
     assert(readByteAt("init") === 0x4c)
     assert(AC === 0x00)
@@ -279,7 +279,7 @@ Shared examples give you another opportunity to implement a DRY _(Don't Repeat Y
 LOCAL VARIABLES
 ---------------
 
-With `let` and `get` keywords you are able to define and use local variables that may be reassigned in different scopes and contexts. Although [Scala](http://www.scala-lang.org/) allows you to define variables, you either need to scope them to a class level or to initialize them with an arbitrary value, otherwise your code will not compile at all _(local variables must be initialized)._
+With `let` and `get` keywords you are able to define and use local variables that may be reassigned in different scopes and contexts. Although [Scala] allows you to define variables, you either need to scope them to a class level or to initialize them with an arbitrary value, otherwise your code will not compile at all _(local variables must be initialized)._
 
 With `CommTest` you may define a new variable that is accessible from anywhere within your test class, and at the same time have its value lexically scoped to a block in which definition statement appears. This allows you to write fancy shared examples that have different value assigned to the same variable in different contexts as demonstranted in an example below. In order to assign a new value to your variable in the current scope use `let` keyword, and in order to fetch its value anywhere in your tests use `get` keyword.
 
@@ -395,6 +395,14 @@ Applications that use `CommTest`:
 COPYRIGHT AND LICENSE
 ---------------------
 
-Copyright (C) 2016-2021 by Pawel Krol.
+Copyright (C) 2016-2026 by Pawel Krol.
 
-This library is free open source software; you can redistribute it and/or modify it under [the same terms](https://github.com/pawelkrol/Scala-CommTest/blob/master/LICENSE.md) as Scala itself, either Scala version 2.13.4 or, at your option, any later version of Scala you may have available.
+This library is free open source software; you can redistribute it and/or modify it under [the same terms] as Scala itself, either Scala version 3.10.1 or, at your option, any later version of Scala you may have available.
+
+[dreamass]: https://github.com/docbacardi/dreamass
+[the same terms]: https://github.com/pawelkrol/Scala-CommTest/blob/master/LICENSE.md
+[Predef]: http://www.scala-lang.org/api/current/scala/Predef$.html
+[Scala]: http://www.scala-lang.org/
+[Scala 3]: http://www.scala-lang.org/
+[ScalaTest 3.2.20]: http://www.scalatest.org/
+[SetCustomHandlerSpec.scala]: src/test/scala/com/github/pawelkrol/CommTest/SetCustomHandlerSpec.scala
