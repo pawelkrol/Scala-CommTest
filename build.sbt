@@ -28,6 +28,9 @@ libraryDependencies ++= Seq(
 // Disable using the Scala version in output paths and artifacts:
 crossPaths := false
 
+// Silence the unfixable upstream ScalaTest warnings:
+Compile / doc / scalacOptions ++= Seq("-no-link-warnings", "-nowarn")
+
 Test / publishArtifact := false
 
 ThisBuild / organizationName := "Pawel Krol"
