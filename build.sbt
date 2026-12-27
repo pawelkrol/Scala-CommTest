@@ -28,38 +28,41 @@ libraryDependencies ++= Seq(
 // Disable using the Scala version in output paths and artifacts:
 crossPaths := false
 
-publishTo := {
-  val nexus = "https://oss.sonatype.org/"
-  if (isSnapshot.value)
-    Some("snapshots" at nexus + "content/repositories/snapshots")
-  else
-    Some("releases" at nexus + "service/local/staging/deploy/maven2")
-}
-
-publishMavenStyle := true
-
 Test / publishArtifact := false
 
-pomIncludeRepository := { _ => false }
+ThisBuild / organizationName := "Pawel Krol"
+ThisBuild / organizationHomepage := Some(uri("https://github.com/pawelkrol"))
 
-pomExtra := (
-  <url>https://github.com/pawelkrol/Scala-CommTest</url>
-  <licenses>
-    <license>
-      <name>Apache License, Version 2.0</name>
-      <url>https://www.apache.org/licenses/LICENSE-2.0</url>
-      <distribution>repo</distribution>
-    </license>
-  </licenses>
-  <scm>
-    <url>git://github.com/pawelkrol/Scala-CommTest</url>
-    <connection>scm:git:git://github.com/pawelkrol/Scala-CommTest.git</connection>
-  </scm>
-  <developers>
-    <developer>
-      <id>pawelkrol</id>
-      <name>Pawel Krol</name>
-      <url>https://github.com/pawelkrol/Scala-CommTest</url>
-    </developer>
-  </developers>
+ThisBuild / scmInfo := Some(
+  ScmInfo(
+    uri("https://github.com/pawelkrol/Scala-CommTest"),
+    "scm:git@github.com:pawelkrol/Scala-CommTest.git",
+  )
 )
+ThisBuild / developers := List(
+  Developer(
+    id = "pawelkrol",
+    name = "Pawel Krol",
+    email = "djgruby@gmail.com",
+    url = uri("https://github.com/pawelkrol"),
+  )
+)
+
+ThisBuild / description := "A complete MOS 6502 CPU unit-testing framework."
+ThisBuild / licenses := List(
+  "Apache License, Version 2.0" -> uri("https://www.apache.org/licenses/LICENSE-2.0.txt"),
+)
+ThisBuild / homepage := Some(uri("https://github.com/pawelkrol/Scala-CommTest"))
+
+// Remove all additional repository other than Maven Central from POM:
+ThisBuild / pomIncludeRepository := { _ => false }
+ThisBuild / publishMavenStyle := true
+
+// New setting for the Central Portal:
+ThisBuild / publishTo := {
+  val centralSnapshots = "https://central.sonatype.com/repository/maven-snapshots/"
+  if (isSnapshot.value)
+    Some("central-snapshots" at centralSnapshots)
+  else
+    localStaging.value
+}
